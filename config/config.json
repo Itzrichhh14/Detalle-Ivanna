@@ -1,0 +1,232 @@
+{
+    "hub": {
+        "title": "Para Ivanna",
+        "items": [
+            {
+                "id": "magazine",
+                "title": "Nuestros momentos",
+                "desc": "Revista",
+                "icon": "assets/images/ui/magazine-icon.png"
+            },
+            {
+                "id": "gallery",
+                "title": "Galería de imágenes",
+                "desc": "",
+                "icon": "assets/images/ui/gallery-icon.png"
+            },
+            {
+                "id": "songs",
+                "title": "Canciones y cosas que me recuerdan a ti",
+                "desc": "",
+                "icon": "assets/images/ui/songs-icon.png"
+            }
+        ]
+    },
+    "magazine": {
+        "pages": [
+            {
+                "type": "cover-front",
+                "src": "assets/images/magazine/cover-front.jpg",
+                "alt": "Portada"
+            },
+            {
+                "src": "assets/images/magazine/page-01.jpg",
+                "alt": "Página 1"
+            },
+            {
+                "src": "assets/images/magazine/page-02.jpg",
+                "alt": "Página 2"
+            },
+            {
+                "src": "assets/images/magazine/page-03.jpg",
+                "alt": "Página 3"
+            },
+            {
+                "src": "assets/images/magazine/page-04.jpg",
+                "alt": "Página 4"
+            },
+            {
+                "src": "assets/images/magazine/page-05.jpg",
+                "alt": "Página 5"
+            },
+            {
+                "src": "assets/images/magazine/page-06.jpg",
+                "alt": "Página 6"
+            },
+            {
+                "type": "cover-back",
+                "src": "assets/images/magazine/cover-back.jpg",
+                "alt": "Contraportada"
+            }
+        ],
+        "settings": {
+            "pageTurnSpeed": 800,
+            "enableSwipe": true,
+            "enableKeyboard": true
+        },
+        "sounds": {
+            "pageTurn": "assets/audio/page-turn.mp3"
+        }
+    },
+    "gallery": {
+        "images": [
+            {
+                "src": "assets/images/gallery/p1.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p2.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p3.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p4.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p5.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p6.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p7.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p8.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p9.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p10.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p11.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p12.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p13.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p14.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p15.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p16.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p16.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p17.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p18.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p19.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p20.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p21.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p22.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/23.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p24.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p25.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p26.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p27.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p28.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p29.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/p30.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/31.png",
+                "caption": ""
+            },
+            {
+                "src": "assets/images/gallery/32.png",
+                "caption": ""
+            }
+        ]
+    },
+    "songs": {
+        "items": [
+            {
+                "title": "Nombre de la canción",
+                "artist": "Artista",
+                "audioSrc": "assets/audio/song.mp3",
+                "cover": "assets/images/songs/cover-01.jpg",
+                "note": "Por qué esta canción me recuerda a ti..."
+            }
+        ]
+    },
+    "finale": {
+        "mainText": "Ni todas las palabras que pueda llegar a escribir, serán suficientes para expresar lo mucho que te amo.",
+        "closingText": "Feliz cumpleaños. 💗",
+        "settings": {
+            "typewriterSpeed": 50,
+            "showFloatingHearts": true
+        },
+        "audio": "assets/audio/song.mp3"
+    },
+    "audio": {
+        "backgroundMusic": "assets/audio/background.mp3",
+        "pageTurnSound": "assets/audio/page-turn.mp3",
+        "defaultVolume": 0.5
+    }
+}

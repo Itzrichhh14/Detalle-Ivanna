@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect fill="#ff6b9d" width="300" height="300" rx="10"/>
+  <circle fill="#ffc4d6" cx="150" cy="150" r="80"/>
+  <circle fill="#ff6b9d" cx="150" cy="150" r="30"/>
+  <text x="150" y="260" text-anchor="middle" fill="#ffc4d6" font-size="18" font-family="Georgia, serif">Portada canción</text>
+</svg>
