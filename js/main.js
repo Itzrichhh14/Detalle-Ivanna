@@ -18,13 +18,27 @@ const CONFIG = {
     },
     magazine: {
         pages: [
-            { type: "cover-front", src: "assets/images/magazine/portada.png" },
-            { src: "assets/images/magazine/page-01.svg" },
-            { src: "assets/images/magazine/page-02.svg" },
-            { src: "assets/images/magazine/page-03.svg" },
-            { src: "assets/images/magazine/page-04.svg" },
-            { src: "assets/images/magazine/page-05.svg" },
-            { src: "assets/images/magazine/page-06.svg" },
+            { type: "cover-front", src: "assets/images/magazine/cover-front.svg" },
+            { src: "assets/images/magazine/p1.svg" },
+            { src: "assets/images/magazine/p2.svg" },
+            { src: "assets/images/magazine/p3.svg" },
+            { src: "assets/images/magazine/p4.svg" },
+            { src: "assets/images/magazine/p5.svg" },
+            { src: "assets/images/magazine/p6.svg" },
+            { src: "assets/images/magazine/p7.svg" },
+            { src: "assets/images/magazine/p8.svg" },
+            { src: "assets/images/magazine/p9.svg" },
+            { src: "assets/images/magazine/p10.svg" },
+            { src: "assets/images/magazine/p11.svg" },
+            { src: "assets/images/magazine/p12.svg" },
+            { src: "assets/images/magazine/p13.svg" },
+            { src: "assets/images/magazine/p14.svg" },
+            { src: "assets/images/magazine/p15.svg" },
+            { src: "assets/images/magazine/p16.svg" },
+            { src: "assets/images/magazine/p17.svg" },
+            { src: "assets/images/magazine/p18.svg" },
+            { src: "assets/images/magazine/p19.svg" },
+            { src: "assets/images/magazine/p20.svg" },
             { type: "cover-back", src: "assets/images/magazine/cover-back.svg" }
         ],
         pageCount: 20,
@@ -114,7 +128,7 @@ const state = {
         currentIndex: 0
     },
     audio: {
-        isMuted: true, // Iniciar silenciado
+        isMuted: false,
         isPlaying: false,
         currentSong: null
     },
@@ -178,6 +192,9 @@ async function init() {
     
     // Cargar estado guardado
     loadProgress();
+
+    startBackgroundMusic();
+    document.addEventListener('pointerdown', startBackgroundMusic, { once: true });
 }
 
 function cacheElements() {
@@ -200,6 +217,7 @@ function cacheElements() {
         magazineProgressBar: $('#magazineProgressBar'),
         pageTurnSound: $('#pageTurnSound'),
         backgroundMusic: $('#backgroundMusic'),
+        songMusic: $('#songMusic'),
         galleryGrid: $('#galleryGrid'),
         galleryModal: $('#galleryModal'),
         songsList: $('#songsList'),
@@ -530,6 +548,7 @@ function setupEventListeners() {
 
     // Audio control
     elements.audioBtn?.addEventListener('click', toggleAudio);
+    elements.songMusic?.addEventListener('ended', finishSong);
 
     // Magazine
     setupMagazineEvents();
@@ -649,15 +668,38 @@ function toggleAudio() {
     const audioOff = elements.audioBtn?.querySelector('.audio-off');
     
     if (state.audio.isMuted) {
-        elements.backgroundMusic?.play().catch(() => {});
+        state.audio.isMuted = false;
         audioOn?.classList.remove('hidden');
         audioOff?.classList.add('hidden');
-        state.audio.isMuted = false;
+        if (state.audio.currentSong !== null) {
+            elements.songMusic?.play().catch(logAudioError);
+            state.audio.isPlaying = true;
+            $$('.play-btn').forEach((button, index) => {
+                button.classList.toggle('playing', index === state.audio.currentSong);
+            });
+        } else {
+            startBackgroundMusic();
+        }
     } else {
+        state.audio.isMuted = true;
         elements.backgroundMusic?.pause();
+        elements.songMusic?.pause();
+        state.audio.isPlaying = false;
+        $$('.play-btn').forEach(button => button.classList.remove('playing'));
         audioOn?.classList.add('hidden');
         audioOff?.classList.remove('hidden');
-        state.audio.isMuted = true;
+    }
+}
+
+function startBackgroundMusic() {
+    if (state.audio.isMuted || state.audio.currentSong !== null || !elements.backgroundMusic) return;
+
+    elements.backgroundMusic.play().catch(logAudioError);
+}
+
+function logAudioError(error) {
+    if (error.name !== 'NotAllowedError') {
+        console.warn('No se pudo reproducir el audio:', error);
     }
 }
 
@@ -1076,22 +1118,34 @@ function toggleSong(index, btn) {
     const song = CONFIG.songs.items[index];
     if (!song) return;
 
-    $$('.play-btn').forEach(b => b.classList.remove('playing'));
-
-    if (state.audio.currentSong === index && state.audio.isPlaying) {
-        elements.backgroundMusic?.pause();
+    if (state.audio.currentSong === index) {
+        elements.songMusic?.pause();
         state.audio.isPlaying = false;
         state.audio.currentSong = null;
+        $$('.play-btn').forEach(button => button.classList.remove('playing'));
+        startBackgroundMusic();
         return;
     }
 
-    if (elements.backgroundMusic) {
-        elements.backgroundMusic.src = song.audioSrc;
-        elements.backgroundMusic.play().catch(() => {});
-        btn.classList.add('playing');
-        state.audio.isPlaying = true;
-        state.audio.currentSong = index;
-    }
+    elements.backgroundMusic?.pause();
+    if (!elements.songMusic) return;
+
+    elements.songMusic.src = song.audioSrc;
+    state.audio.currentSong = index;
+    state.audio.isPlaying = !state.audio.isMuted;
+    $$('.play-btn').forEach(button => button.classList.remove('playing'));
+
+    if (state.audio.isMuted) return;
+
+    elements.songMusic.play().catch(logAudioError);
+    btn.classList.add('playing');
+}
+
+function finishSong() {
+    state.audio.isPlaying = false;
+    state.audio.currentSong = null;
+    $$('.play-btn').forEach(button => button.classList.remove('playing'));
+    startBackgroundMusic();
 }
 
 // =============================================
