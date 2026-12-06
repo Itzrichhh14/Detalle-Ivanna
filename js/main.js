@@ -31,17 +31,9 @@ const CONFIG = {
             { src: "assets/images/magazine/p10.svg" },
             { src: "assets/images/magazine/p11.svg" },
             { src: "assets/images/magazine/p12.svg" },
-            { src: "assets/images/magazine/p13.svg" },
-            { src: "assets/images/magazine/p14.svg" },
-            { src: "assets/images/magazine/p15.svg" },
-            { src: "assets/images/magazine/p16.svg" },
-            { src: "assets/images/magazine/p17.svg" },
-            { src: "assets/images/magazine/p18.svg" },
-            { src: "assets/images/magazine/p19.svg" },
-            { src: "assets/images/magazine/p20.svg" },
             { type: "cover-back", src: "assets/images/magazine/cover-back.svg" }
         ],
-        pageCount: 20,
+        pageCount: 12,
         pageTurnSpeed: 780
     },
     gallery: {
@@ -116,7 +108,7 @@ const state = {
         isOpen: false,
         isAnimating: false,
         currentPage: 0,
-        totalPages: 20,
+        totalPages: 12,
         totalSheets: 0
     },
     finale: {
